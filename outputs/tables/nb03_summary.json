@@ -1,0 +1,29 @@
+{
+  "candidate_pairs": 57210,
+  "true_candidate_pairs": 2315,
+  "mean_similarity_true": {
+    "first_name": 0.7589466790310349,
+    "last_name": 0.821918660944635,
+    "email": 0.9404391693817744,
+    "phone": 1.0,
+    "street": 0.869699863983506,
+    "city": 0.9784565670788791,
+    "postcode": 0.926066457117198,
+    "dob": 1.0
+  },
+  "mean_similarity_false": {
+    "first_name": 0.8106708809445761,
+    "last_name": 0.4075045117996141,
+    "email": 0.8524942594787643,
+    "phone": 0.14347639964264441,
+    "street": 0.2939516694228159,
+    "city": 0.5036987627760594,
+    "postcode": 0.1227430360289431,
+    "dob": 0.18210231734368842
+  },
+  "best_threshold": 0.68,
+  "best_f1": 0.9526787575568063,
+  "configured_match_threshold": 0.7,
+  "fellegi_sunter_mean_score_true": 0.9998663944919732,
+  "fellegi_sunter_mean_score_false": 8.089018496606033e-07
+}

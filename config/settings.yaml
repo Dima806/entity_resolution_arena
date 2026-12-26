@@ -1,0 +1,47 @@
+# entity_resolution_arena - single source of tunable knobs.
+# Loaded and validated by src/config.py (pydantic-settings). Everything random is seeded from here.
+
+seed: 42
+
+population:
+  n_entities: 1200        # number of true underlying people
+  max_duplicates: 4       # an entity appears 1..max_duplicates times in the record set
+  duplicate_rate: 0.62    # fraction of entities that appear more than once
+
+corruption:
+  typo_rate: 0.35         # single-character edit in a string field
+  nickname_rate: 0.28     # Robert -> Bob
+  maiden_name_rate: 0.10  # last-name change (maiden / married)
+  reorder_rate: 0.14      # swap first and last name (data-entry order error)
+  abbreviation_rate: 0.30 # Street -> St, first name -> initial
+  formatting_rate: 0.45   # phone / postcode / email case and punctuation drift
+  missing_field_rate: 0.14 # blank a non-key field
+  alt_email_rate: 0.30    # a genuinely different email for the same person (work vs personal)
+
+blocking:
+  strategies:             # multi-pass blocking: candidate pairs are the UNION across these keys
+    - soundex_last_postcode
+    - email_local
+    - first_last_initial
+  sorted_neighbourhood_window: 5
+
+pair_score:
+  match_threshold: 0.70   # score >= this -> merge (chosen off the precision-recall curve)
+  possible_threshold: 0.55 # possible_threshold <= score < match_threshold -> WITHHOLD (leave unmerged)
+  field_weights:          # rule-based scorer; normalised internally
+    first_name: 1.0
+    last_name: 1.0
+    email: 1.4
+    phone: 1.2
+    street: 0.9
+    city: 0.5
+    postcode: 0.8
+    dob: 1.0
+
+all_pairs:
+  sample_records: 3000    # guard on records fed to the quadratic all-pairs baseline (keeps it runnable)
+
+paths:
+  data_dir: data
+  figures_dir: outputs/figures
+  tables_dir: outputs/tables

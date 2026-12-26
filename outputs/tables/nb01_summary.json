@@ -1,0 +1,36 @@
+{
+  "n_entities": 1200,
+  "n_records": 2708,
+  "inflation": 2.256666666666667,
+  "exact_match": {
+    "precision": 0.9940476190476191,
+    "recall": 0.20023980815347722,
+    "f1": 0.3333333333333333,
+    "tp": 501.0,
+    "fp": 3.0,
+    "fn": 2001.0
+  },
+  "exact_match_entities": 2270,
+  "corruption_counts": {
+    "alt_email": 457,
+    "typo_city": 533,
+    "abbrev_street": 468,
+    "format_phone": 666,
+    "typo_last_name": 540,
+    "typo_street": 537,
+    "format_postcode": 673,
+    "format_email_case": 690,
+    "abbrev_first": 381,
+    "reorder_name": 204,
+    "typo_first_name": 563,
+    "maiden_name": 133,
+    "nickname": 345,
+    "typo_postcode": 499,
+    "missing_postcode": 43,
+    "missing_phone": 33,
+    "email_typo": 354,
+    "missing_city": 39,
+    "missing_dob": 40,
+    "missing_street": 46
+  }
+}

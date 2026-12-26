@@ -1,0 +1,42 @@
+{
+  "n_records": 2708,
+  "all_pairs_here": 3665278,
+  "candidates": 57210,
+  "reduction_ratio": 0.9843913613101107,
+  "candidate_recall_by_strategy": {
+    "soundex_last_postcode": 0.46962430055955234,
+    "email_local": 0.7270183852917665,
+    "first_last_initial": 0.6638689048760992,
+    "multi-pass\n(union)": 0.925259792166267
+  },
+  "all_pairs_by_size": [
+    {
+      "n_records": 1000,
+      "all_pairs": 499500
+    },
+    {
+      "n_records": 5000,
+      "all_pairs": 12497500
+    },
+    {
+      "n_records": 10000,
+      "all_pairs": 49995000
+    },
+    {
+      "n_records": 50000,
+      "all_pairs": 1249975000
+    },
+    {
+      "n_records": 100000,
+      "all_pairs": 4999950000
+    },
+    {
+      "n_records": 500000,
+      "all_pairs": 124999750000
+    },
+    {
+      "n_records": 1000000,
+      "all_pairs": 499999500000
+    }
+  ]
+}
