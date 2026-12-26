@@ -61,13 +61,14 @@ Keep each notebook under 4 minutes on 2 cores. `/compact` at notebook boundaries
     src/evaluation/pairwise.py       pair precision / recall / F1 vs the planted truth.
     src/evaluation/cluster_metrics.py cluster quality and recovered-vs-true entity count.
     src/evaluation/comparison.py     the arena harness across methods. `make resolve` runs this.
-    src/visualisation.py      shared plotting helpers (matplotlib / plotly) for notebooks and app.
+    src/visualisation.py      shared matplotlib plotting helpers (validated palette, save_fig) for notebooks and app.
     app/streamlit_app.py      corruption lab, pair explorer, the arena, threshold dial.
     tools/check_conventions.py house + project convention checks (see Guardrails).
     tools/vulture_whitelist.py dead-code whitelist (hand-checked, never auto-generated blindly).
     tests/                    behaviour tests vs planted truth (see Testing).
     data/                     generated record set + ground truth (produced by `make generate`).
-    outputs/figures/          figures exported for the notebooks and the article.
+    outputs/figures/          18 PNG figures exported for the notebooks and the article.
+    outputs/tables/           JSON + CSV results per notebook and the arena (the numeric artifacts).
 
 ## Stack and constraints
 

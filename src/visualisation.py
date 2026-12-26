@@ -44,32 +44,34 @@ METRIC_COLORS = {"precision": BLUE, "recall": ORANGE, "f1": AQUA}
 
 def setup_style() -> None:
     """Apply the project's matplotlib rcParams. Call once at the top of each notebook."""
-    plt.rcParams.update({
-        "figure.dpi": 110,
-        "savefig.dpi": 150,
-        "figure.facecolor": SURFACE,
-        "axes.facecolor": SURFACE,
-        "savefig.facecolor": SURFACE,
-        "font.size": 12,
-        "axes.titlesize": 15,
-        "axes.titleweight": "bold",
-        "axes.labelsize": 12,
-        "axes.labelcolor": INK,
-        "text.color": INK,
-        "xtick.color": INK_SOFT,
-        "ytick.color": INK_SOFT,
-        "xtick.labelsize": 11,
-        "ytick.labelsize": 11,
-        "axes.edgecolor": "#cccccc",
-        "axes.linewidth": 1.0,
-        "axes.grid": True,
-        "axes.grid.axis": "y",
-        "grid.color": "#e6e6e6",
-        "grid.linewidth": 1.0,
-        "legend.frameon": False,
-        "legend.fontsize": 11,
-        "figure.titlesize": 16,
-    })
+    plt.rcParams.update(
+        {
+            "figure.dpi": 110,
+            "savefig.dpi": 150,
+            "figure.facecolor": SURFACE,
+            "axes.facecolor": SURFACE,
+            "savefig.facecolor": SURFACE,
+            "font.size": 12,
+            "axes.titlesize": 15,
+            "axes.titleweight": "bold",
+            "axes.labelsize": 12,
+            "axes.labelcolor": INK,
+            "text.color": INK,
+            "xtick.color": INK_SOFT,
+            "ytick.color": INK_SOFT,
+            "xtick.labelsize": 11,
+            "ytick.labelsize": 11,
+            "axes.edgecolor": "#cccccc",
+            "axes.linewidth": 1.0,
+            "axes.grid": True,
+            "axes.grid.axis": "y",
+            "grid.color": "#e6e6e6",
+            "grid.linewidth": 1.0,
+            "legend.frameon": False,
+            "legend.fontsize": 11,
+            "figure.titlesize": 16,
+        }
+    )
 
 
 def _despine(ax: Axes) -> None:
@@ -112,9 +114,17 @@ def labelled_bars(
     else:
         ax.set_ylim(0, (max(values) if values else 1.0) * 1.18)
     for rect, value in zip(bars, values, strict=True):
-        ax.annotate(value_fmt.format(value), (rect.get_x() + rect.get_width() / 2, rect.get_height()),
-                    textcoords="offset points", xytext=(0, 4), ha="center", va="bottom",
-                    fontsize=10, color=INK, fontweight="bold")
+        ax.annotate(
+            value_fmt.format(value),
+            (rect.get_x() + rect.get_width() / 2, rect.get_height()),
+            textcoords="offset points",
+            xytext=(0, 4),
+            ha="center",
+            va="bottom",
+            fontsize=10,
+            color=INK,
+            fontweight="bold",
+        )
     _despine(ax)
 
 
@@ -135,11 +145,20 @@ def grouped_metric_bars(
     for offset, (name, values) in enumerate(series.items()):
         color = METRIC_COLORS.get(name, PALETTE[offset % len(PALETTE)])
         shift = (offset - (len(series) - 1) / 2) * width
-        bars = ax.bar(positions + shift, values, width=width * 0.94, color=color, label=name, zorder=3)
+        bars = ax.bar(
+            positions + shift, values, width=width * 0.94, color=color, label=name, zorder=3
+        )
         for rect, value in zip(bars, values, strict=True):
-            ax.annotate(value_fmt.format(value), (rect.get_x() + rect.get_width() / 2, rect.get_height()),
-                        textcoords="offset points", xytext=(0, 3), ha="center", va="bottom",
-                        fontsize=8.5, color=INK_SOFT)
+            ax.annotate(
+                value_fmt.format(value),
+                (rect.get_x() + rect.get_width() / 2, rect.get_height()),
+                textcoords="offset points",
+                xytext=(0, 3),
+                ha="center",
+                va="bottom",
+                fontsize=8.5,
+                color=INK_SOFT,
+            )
     ax.set_xticks(positions)
     ax.set_xticklabels(categories)
     ax.set_ylim(*ylim)
@@ -155,8 +174,14 @@ def lines(
     """Plot one labelled line per series."""
     colors = colors or METRIC_COLORS
     for offset, (name, values) in enumerate(series.items()):
-        ax.plot(x, values, color=colors.get(name, PALETTE[offset % len(PALETTE)]),
-                linewidth=2.2, label=name, zorder=3)
+        ax.plot(
+            x,
+            values,
+            color=colors.get(name, PALETTE[offset % len(PALETTE)]),
+            linewidth=2.2,
+            label=name,
+            zorder=3,
+        )
     ax.legend(loc="best")
     _despine(ax)
 
@@ -165,9 +190,17 @@ def hist_overlay(
     ax: Axes, groups: dict[str, np.ndarray], colors: dict[str, str], bins: int = 30
 ) -> None:
     """Overlay translucent histograms for a few groups (e.g. true vs false pairs)."""
-    edges = np.linspace(0.0, 1.0, bins + 1)
+    edges = np.linspace(0.0, 1.0, bins + 1).tolist()
     for name, data in groups.items():
-        ax.hist(data, bins=edges, color=colors.get(name, BLUE), alpha=0.6, label=name,
-                edgecolor="white", linewidth=0.5, zorder=3)
+        ax.hist(
+            data,
+            bins=edges,
+            color=colors.get(name, BLUE),
+            alpha=0.6,
+            label=name,
+            edgecolor="white",
+            linewidth=0.5,
+            zorder=3,
+        )
     ax.legend(loc="upper center")
     _despine(ax)

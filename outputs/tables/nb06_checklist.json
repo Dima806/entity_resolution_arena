@@ -1,6 +1,6 @@
 {
   "candidate_recall_ceiling": 0.925259792166267,
-  "pipeline_recall": 0.9404476418864908,
+  "matched_recall": 0.9056754596322941,
   "match_threshold": 0.7,
   "possible_threshold": 0.55,
   "checklist": [
